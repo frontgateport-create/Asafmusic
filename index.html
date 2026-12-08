@@ -1041,7 +1041,7 @@
       max-width: 720px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 4px;
     }
 
@@ -1299,52 +1299,10 @@
       .card:hover, .song-card:hover { box-shadow: 0 8px 24px rgba(8,20,42,.08); }
     }
 
-
-    /* Acesso e sincronização online */
-    .asaf-auth-gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at top right,#312e81 0,#0f172a 48%,#020617 100%);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
-    .asaf-auth-card{width:min(100%,470px);background:#0f172a;border:1px solid #334155;border-radius:24px;padding:24px;color:#f8fafc;box-shadow:0 25px 80px #0009}
-    .asaf-auth-logo{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 12px;border-radius:18px}
-    .asaf-auth-card h1{text-align:center;font-size:25px;margin:0 0 5px}.asaf-auth-card .lead{text-align:center;color:#cbd5e1;font-size:13px;margin:0 0 20px}
-    .asaf-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px}.asaf-auth-tabs button{padding:11px;border-radius:11px;background:#1e293b;color:#cbd5e1;font-weight:800}.asaf-auth-tabs button.active{background:#4f46e5;color:white}
-    .asaf-auth-card label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin:11px 0 5px}.asaf-auth-card input{width:100%;padding:12px;border:1px solid #475569;border-radius:10px;background:#020617;color:#fff;outline:none}.asaf-auth-card input:focus{border-color:#818cf8}
-    .asaf-auth-card .auth-submit{width:100%;margin-top:17px;padding:13px;border-radius:11px;background:#6366f1;color:white;font-weight:900}.asaf-auth-card .auth-submit:disabled{opacity:.55}
-    .asaf-auth-msg{font-size:12px;line-height:1.5;color:#cbd5e1;background:#1e293b;padding:10px;border-radius:10px;margin-top:12px;min-height:38px}.asaf-auth-note{font-size:11px;color:#94a3b8;line-height:1.5;margin-top:14px}
-    .cloud-status{font-size:11px;color:var(--emerald);font-weight:800;padding:5px 8px;border-radius:8px;background:var(--emerald-soft)}
-    .settings-panel{max-width:760px;margin:0 auto}.settings-code{font-size:25px;letter-spacing:3px;font-weight:900;background:var(--bg-soft);border:1px dashed var(--primary);padding:15px;border-radius:12px;text-align:center;word-break:break-all}
-    .settings-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.settings-row .input-field{flex:1;min-width:180px}
-    @media(max-width:480px){.asaf-auth-card{padding:19px}.asaf-auth-card h1{font-size:22px}}
-
   </style>
 </head>
 <body>
-
-  <div id="asafAuthGate" class="asaf-auth-gate">
-    <div class="asaf-auth-card">
-      <img class="asaf-auth-logo" src="asaf-music-logo.png" alt="Asaf Music" onerror="this.style.display='none'">
-      <h1>Asaf Music</h1><p class="lead">Gestão do ministério de louvor em equipe</p>
-      <div class="asaf-auth-tabs"><button type="button" class="active" data-auth-mode="leader">Criar ministério</button><button type="button" data-auth-mode="member">Entrar com código</button></div>
-      <form id="asafAuthForm">
-        <label for="authName">Seu nome</label><input id="authName" autocomplete="name" required placeholder="Nome completo">
-        <label for="authPhone">Telefone / WhatsApp</label><input id="authPhone" autocomplete="tel" required placeholder="(21) 99999-9999">
-        <div id="authMinistryWrap"><label for="authMinistry">Nome do ministério</label><input id="authMinistry" placeholder="Ex.: Ministério de Louvor">
-        </div>
-        <div id="authCodeWrap" class="hidden"><label for="authInviteCode">Código do ministério</label><input id="authInviteCode" autocapitalize="characters" placeholder="Código fornecido pelo líder"></div>
-        <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="seuemail@exemplo.com">
-        <label for="authPassword">Crie uma senha (mínimo 8 caracteres)</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Sua senha">
-        <button id="authSubmit" class="auth-submit" type="submit">Criar meu ministério</button>
-      </form>
-      <div id="asafAuthMessage" class="asaf-auth-msg">Para começar, configure a conexão com o banco online no arquivo conforme o guia incluído.</div>
-      <div class="asaf-auth-note">Seus dados serão compartilhados com os integrantes cadastrados no mesmo ministério. O código de convite é apenas para entrada de membros; cada pessoa terá sua própria conta.</div>
-    </div>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    // COLE AQUI a URL do projeto Supabase e a chave anon/publishable (nunca use service_role no navegador).
-    const ASAF_SUPABASE_URL = 'COLE_A_URL_DO_SEU_PROJETO';
-    const ASAF_SUPABASE_ANON_KEY = 'COLE_A_CHAVE_ANON_PUBLICAVEL';
-  </script>
-
-  <div class="app-shell" id="asafAppShell">
+  <div class="app-shell">
     <!-- CABEÇALHO SUPERIOR -->
     <header class="top-header">
       <div class="header-inner">
@@ -1656,17 +1614,6 @@
           </form>
         </div>
       </section>
-
-      <!-- ABA CONFIGURAÇÕES / CONVITE -->
-      <section id="tab-configuracoes" class="tab-section hidden">
-        <div class="section-head"><div><h1 class="section-title">Configurações do Ministério</h1><p class="section-sub">Compartilhe o acesso com os integrantes da equipe</p></div><span id="cloudSyncStatus" class="cloud-status">Conectado</span></div>
-        <div class="settings-panel stack-md">
-          <div class="card stack-md"><strong>Código exclusivo do ministério</strong><p class="section-sub">O integrante deve criar sua própria conta e informar este código para entrar no ministério correto.</p><div id="ministryInviteCode" class="settings-code">Aguardando cadastro</div><div class="settings-row"><button class="btn btn-primary" type="button" id="copyMinistryCode">Copiar código</button><button class="btn btn-soft" type="button" id="shareMinistryCode">Compartilhar</button></div><div class="section-sub" id="ministryAccountName"></div></div>
-          <div class="card stack-md"><strong>Minha conta</strong><div id="asafAccountDetails" class="section-sub">Carregando dados da conta...</div><button class="btn btn-rose" type="button" id="asafSignOut">Sair da conta</button></div>
-          <div class="card stack-md"><strong>Sincronização</strong><p class="section-sub">As alterações são salvas no banco online e ficam disponíveis nos aparelhos dos membros autorizados. É necessário estar conectado à internet para sincronizar.</p><button class="btn btn-soft" type="button" id="asafSyncNow">Sincronizar agora</button></div>
-        </div>
-      </section>
-
     </main>
 
     <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA COM 5 ABAS -->
@@ -1721,10 +1668,6 @@
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
           </svg>
           <span>Chat Zap</span>
-        </button>
-
-        <button type="button" class="nav-tab-btn" data-action="switch-tab" data-tab="configuracoes">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.78.47l-.06.06h-3.4l-.04-.08a1.7 1.7 0 0 0-1.53-1.02h-.08l-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.8 14.4l-.08-.04v-3.4l.08-.04a1.7 1.7 0 0 0 1.02-1.53v-.08l2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.06-.06h3.4l.04.08a1.7 1.7 0 0 0 1.53 1.02h.08l1.7 2.94-.06.06A1.7 1.7 0 0 0 19.4 15z" transform="translate(-2 -2) scale(1.08)"></path></svg><span>Config.</span>
         </button>
       </div>
     </nav>
@@ -2057,9 +2000,102 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
     (function () {
       'use strict';
+
+      // Firebase do projeto Asaf Music
+      const firebaseConfig = {
+        apiKey: "AIzaSyBCcjwhAosW8uUZKkJ3UR60JH_pvW9qMwo",
+        authDomain: "asaf-music.firebaseapp.com",
+        projectId: "asaf-music",
+        storageBucket: "asaf-music.firebasestorage.app",
+        messagingSenderId: "725405896103",
+        appId: "1:725405896103:web:4d335101ac48bc4fb33a82",
+        measurementId: "G-WSM2Z32NL6"
+      };
+      firebase.initializeApp(firebaseConfig);
+      const asafAuth = firebase.auth();
+      const asafDb = firebase.firestore();
+      const CLOUD_CODE_KEY = 'asaf_music_ministry_code';
+      let cloudDoc = null;
+      let cloudUnsubscribe = null;
+      let cloudReady = false;
+      let applyingCloudState = false;
+      let cloudSaveTimer = null;
+
+      function normalizeMinistryCode(value) {
+        return String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+      }
+
+      function getOrChooseMinistryCode() {
+        let code = localStorage.getItem(CLOUD_CODE_KEY);
+        if (code) return code;
+        const answer = window.prompt('ASAF MUSIC\n\nPara compartilhar os dados entre celulares, digite o código do ministério que sua equipe já utiliza.\n\nSe ainda não existe um código, deixe em branco para criar um novo.');
+        code = normalizeMinistryCode(answer);
+        if (!code) {
+          code = 'ASAF' + Math.random().toString(36).slice(2, 8).toUpperCase();
+          window.alert('Código criado para este ministério: ' + code + '\n\nAnote e compartilhe com os integrantes. Eles deverão informar exatamente esse código ao abrir o aplicativo.');
+        }
+        localStorage.setItem(CLOUD_CODE_KEY, code);
+        return code;
+      }
+
+      async function connectAsafCloud() {
+        try {
+          if (!asafAuth.currentUser) await asafAuth.signInAnonymously();
+          const code = getOrChooseMinistryCode();
+          cloudDoc = asafDb.collection('asaf_ministries').doc(code);
+          const snap = await cloudDoc.get();
+          if (snap.exists && snap.data() && snap.data().state) {
+            applyingCloudState = true;
+            const remote = snap.data().state;
+            const def = createDefaultState();
+            state = Object.assign({}, def, remote);
+            if (!Array.isArray(state.folders) || !state.folders.length) state.folders = def.folders;
+            if (!Array.isArray(state.members)) state.members = def.members;
+            if (!Array.isArray(state.songs)) state.songs = def.songs;
+            if (!Array.isArray(state.schedules)) state.schedules = def.schedules;
+            if (!Array.isArray(state.notifications)) state.notifications = def.notifications;
+            state.songs.forEach(ensureSongVersions);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            applyingCloudState = false;
+          } else {
+            // Primeiro aparelho: envia os dados locais existentes para a nuvem.
+            await cloudDoc.set({ state: state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+          }
+          cloudReady = true;
+          if (cloudUnsubscribe) cloudUnsubscribe();
+          cloudUnsubscribe = cloudDoc.onSnapshot(function (docSnap) {
+            if (!docSnap.exists || !docSnap.data() || !docSnap.data().state || applyingCloudState) return;
+            const remote = docSnap.data().state;
+            const localJson = JSON.stringify(state);
+            const remoteJson = JSON.stringify(remote);
+            if (localJson === remoteJson) return;
+            applyingCloudState = true;
+            const def = createDefaultState();
+            state = Object.assign({}, def, remote);
+            if (!Array.isArray(state.folders) || !state.folders.length) state.folders = def.folders;
+            if (!Array.isArray(state.members)) state.members = def.members;
+            if (!Array.isArray(state.songs)) state.songs = def.songs;
+            if (!Array.isArray(state.schedules)) state.schedules = def.schedules;
+            if (!Array.isArray(state.notifications)) state.notifications = def.notifications;
+            state.songs.forEach(ensureSongVersions);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            applyTheme();
+            switchTab(state.activeTab || 'escalas');
+            applyingCloudState = false;
+          }, function (err) { console.error('Erro na sincronização Asaf:', err); showToast('Falha na sincronização com a nuvem.', 'error'); });
+          showToast('Asaf Music conectado à nuvem • Código: ' + code, 'success');
+        } catch (err) {
+          console.error('Falha ao conectar Firebase:', err);
+          showToast('Não foi possível conectar ao Firebase. Verifique Auth e Firestore.', 'error');
+        }
+      }
+
 
       const STORAGE_KEY = 'asaf_music_v5';
       const CHROMATIC_SCALE = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -2340,93 +2376,6 @@
 
       let state = createDefaultState();
 
-      // Camada de nuvem: mantém o funcionamento local e sincroniza o estado do ministério.
-      let asafSupabase = null, asafUser = null, asafMinistry = null, asafMember = null;
-      let asafSaveTimer = null, asafRealtime = null, asafAuthMode = 'leader', asafCloudReady = false;
-      function asafSetMessage(message, error) { const el=document.getElementById('asafAuthMessage'); if(el){el.textContent=message;el.style.color=error?'#fecaca':'#cbd5e1';} }
-      function asafSetMode(mode) {
-        asafAuthMode=mode;
-        document.querySelectorAll('[data-auth-mode]').forEach(b=>b.classList.toggle('active',b.dataset.authMode===mode));
-        document.getElementById('authMinistryWrap').classList.toggle('hidden',mode!=='leader');
-        document.getElementById('authCodeWrap').classList.toggle('hidden',mode!=='member');
-        document.getElementById('authMinistry').required=mode==='leader';
-        document.getElementById('authInviteCode').required=mode==='member';
-        document.getElementById('authSubmit').textContent=mode==='leader'?'Criar meu ministério':'Entrar no ministério';
-        asafSetMessage(mode==='leader'?'Cadastre seus dados para criar o ministério e receber um código exclusivo.':'Informe o código recebido do líder para entrar no ministério.');
-      }
-      function asafSetGate(show) { document.getElementById('asafAuthGate').classList.toggle('hidden',!show); document.getElementById('asafAppShell').classList.toggle('hidden',show); }
-      function asafEmptyWorkspace(name) {
-        const fresh=createDefaultState(); fresh.activeMinistry=name; fresh.members=[]; fresh.schedules=[]; fresh.notifications=[]; fresh.notices=[]; fresh.trash=[]; fresh.zapChats=[]; fresh.activeZapChatId=''; return fresh;
-      }
-      async function asafLoadWorkspace() {
-        const {data:member,error:mErr}=await asafSupabase.from('asaf_ministry_members').select('ministry_id,full_name,phone,role').eq('user_id',asafUser.id).single();
-        if(mErr) throw mErr;
-        asafMember=member;
-        const {data:ministry,error}=await asafSupabase.from('asaf_ministries').select('id,name,invite_code,app_state,owner_id').eq('id',member.ministry_id).single();
-        if(error) throw error;
-        asafMinistry=ministry;
-        if(ministry.app_state && typeof ministry.app_state==='object') { state=Object.assign({},createDefaultState(),ministry.app_state); }
-        else { state=asafEmptyWorkspace(ministry.name); await asafSupabase.from('asaf_ministries').update({app_state:state}).eq('id',ministry.id); }
-        state.activeMinistry=ministry.name;
-        try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(e){}
-        document.getElementById('ministryInviteCode').textContent=ministry.invite_code;
-        document.getElementById('ministryAccountName').textContent='Ministério: '+ministry.name+' • Perfil: '+(member.role==='leader'?'Líder':'Membro');
-        document.getElementById('asafAccountDetails').textContent=(member.full_name||'Integrante')+' • '+(member.phone||'Telefone não informado')+' • '+asafUser.email;
-        document.getElementById('ministrySelect').innerHTML='<option value="'+escapeHtml(ministry.name)+'">'+escapeHtml(ministry.name)+'</option>';
-        asafSetGate(false); applyTheme(); switchTab(state.activeTab||'escalas'); asafSubscribe();
-      }
-      function asafSubscribe() {
-        if(asafRealtime) asafSupabase.removeChannel(asafRealtime);
-        asafRealtime=asafSupabase.channel('asaf-ministry-'+asafMinistry.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'asaf_ministries',filter:'id=eq.'+asafMinistry.id},payload=>{
-          if(payload.new && payload.new.app_state && payload.new.updated_by!==asafUser.id) { state=Object.assign({},createDefaultState(),payload.new.app_state); try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){} renderAll(); }
-        }).subscribe();
-      }
-      async function asafCloudSave() {
-        if(!asafSupabase||!asafMinistry||!asafUser) return;
-        const snapshot=JSON.parse(JSON.stringify(state));
-        const {error}=await asafSupabase.from('asaf_ministries').update({app_state:snapshot,updated_by:asafUser.id}).eq('id',asafMinistry.id);
-        if(error) { console.error('Falha na sincronização:',error); const badge=document.getElementById('cloudSyncStatus'); if(badge) badge.textContent='Falha ao sincronizar'; }
-        else { const badge=document.getElementById('cloudSyncStatus'); if(badge) badge.textContent='Sincronizado'; }
-      }
-      async function asafSyncNow() { await asafCloudSave(); showToast('Sincronização solicitada.','success'); }
-      async function asafStart() {
-        if(!window.supabase || ASAF_SUPABASE_URL.startsWith('COLE_') || ASAF_SUPABASE_ANON_KEY.startsWith('COLE_')) {
-          asafSetGate(true); asafSetMessage('A conexão online ainda não foi configurada. Abra o arquivo e substitua ASAF_SUPABASE_URL e ASAF_SUPABASE_ANON_KEY pelos dados do seu projeto Supabase.',true); return;
-        }
-        asafSupabase=window.supabase.createClient(ASAF_SUPABASE_URL,ASAF_SUPABASE_ANON_KEY);
-        const {data:{session}}=await asafSupabase.auth.getSession();
-        if(session){asafUser=session.user; try{await asafLoadWorkspace();}catch(e){console.error(e);asafSetGate(true);asafSetMessage('Não foi possível localizar seu ministério. Peça ao líder para conferir seu cadastro ou entre novamente.',true);} }
-        else asafSetGate(true);
-      }
-      async function asafHandleAuth(event) {
-        event.preventDefault();
-        if(!asafSupabase){asafSetMessage('Configure primeiro a URL e a chave pública do Supabase no início do arquivo.',true);return;}
-        const btn=document.getElementById('authSubmit'); btn.disabled=true; btn.textContent='Aguarde...';
-        const name=document.getElementById('authName').value.trim(), phone=document.getElementById('authPhone').value.trim(), email=document.getElementById('authEmail').value.trim(), password=document.getElementById('authPassword').value;
-        try {
-          // Primeiro tenta entrar; se a conta ainda não existir, cria uma nova.
-          let authResult=await asafSupabase.auth.signInWithPassword({email,password});
-          if(authResult.error) {
-            authResult=await asafSupabase.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
-            if(authResult.error) throw authResult.error;
-          }
-          if(!authResult.data.session) { asafSetMessage('Conta criada ou aguardando confirmação. Confirme o e-mail enviado pelo Supabase. Depois volte a esta tela e envie o formulário novamente com o mesmo e-mail e senha para concluir a entrada no ministério.',false); return; }
-          asafUser=authResult.data.user;
-          if(asafAuthMode==='leader') {
-            const ministryName=document.getElementById('authMinistry').value.trim();
-            const {error:rpcError}=await asafSupabase.rpc('asaf_create_ministry',{p_name:ministryName,p_full_name:name,p_phone:phone,p_app_state:asafEmptyWorkspace(ministryName)});
-            if(rpcError) throw rpcError;
-          } else {
-            const code=document.getElementById('authInviteCode').value.trim().toUpperCase();
-            const {error:rpcError}=await asafSupabase.rpc('asaf_join_ministry',{p_invite_code:code,p_full_name:name,p_phone:phone});
-            if(rpcError) throw rpcError;
-          }
-          await asafLoadWorkspace(); asafSetMessage('Acesso realizado com sucesso.');
-        } catch(err) { console.error(err); asafSetMessage(err.message||'Não foi possível concluir o cadastro. Confira os dados e tente novamente.',true); }
-        finally { btn.disabled=false; btn.textContent=asafAuthMode==='leader'?'Criar meu ministério':'Entrar no ministério'; }
-      }
-
-
       // Estado transitório de reprodução, visualização e chat
       let viewerSongId = null;
       let viewerVersionId = null;
@@ -2470,12 +2419,21 @@
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-        catch (err) { console.warn('Erro ao salvar no localStorage:', err); }
-        if (asafSupabase && asafMinistry && asafUser) {
-          clearTimeout(asafSaveTimer);
-          const badge=document.getElementById('cloudSyncStatus'); if(badge) badge.textContent='Salvando...';
-          asafSaveTimer=setTimeout(asafCloudSave,650);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (cloudReady && cloudDoc && !applyingCloudState) {
+            clearTimeout(cloudSaveTimer);
+            cloudSaveTimer = setTimeout(async function () {
+              try {
+                await cloudDoc.set({ state: state, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+              } catch (err) {
+                console.error('Erro ao salvar na nuvem:', err);
+                showToast('Alteração salva neste celular, mas não foi enviada à nuvem.', 'error');
+              }
+            }, 700);
+          }
+        } catch (err) {
+          console.warn('Erro ao salvar no localStorage:', err);
         }
       }
 
@@ -4505,19 +4463,13 @@
         showToast('Sem internet • Mensagens salvas localmente.');
       });
 
-
-      document.querySelectorAll('[data-auth-mode]').forEach(btn=>btn.addEventListener('click',()=>asafSetMode(btn.dataset.authMode)));
-      document.getElementById('asafAuthForm').addEventListener('submit',asafHandleAuth);
-      document.getElementById('copyMinistryCode').addEventListener('click',()=>{ if(asafMinistry?.invite_code){navigator.clipboard?.writeText(asafMinistry.invite_code).then(()=>showToast('Código copiado!','success')).catch(()=>showToast('Selecione e copie o código manualmente.'));} });
-      document.getElementById('shareMinistryCode').addEventListener('click',()=>{ if(asafMinistry?.invite_code){const msg='Entre no meu ministério no Asaf Music usando o código: '+asafMinistry.invite_code; if(navigator.share) navigator.share({text:msg}); else {navigator.clipboard?.writeText(msg);showToast('Convite copiado!','success');}} });
-      document.getElementById('asafSignOut').addEventListener('click',async()=>{if(asafSupabase) await asafSupabase.auth.signOut();asafUser=null;asafMinistry=null;asafMember=null;asafSetGate(true);});
-      document.getElementById('asafSyncNow').addEventListener('click',asafSyncNow);
-
-      function init() {
+      async function init() {
         loadState();
         applyTheme();
         switchTab(state.activeTab || 'escalas');
-        asafStart().catch(err=>{console.error(err);asafSetGate(true);asafSetMessage('Erro ao conectar ao serviço online: '+(err.message||'verifique a configuração.'),true);});
+        await connectAsafCloud();
+        applyTheme();
+        switchTab(state.activeTab || 'escalas');
       }
 
       if (document.readyState === 'loading') {
